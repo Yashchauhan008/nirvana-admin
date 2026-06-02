@@ -1,7 +1,12 @@
 services:
-  gravis-admin-client:
-    image: rajraiyani/gravis-admin-client:latest
-    container_name: gravis-admin-client
+  nirvana-admin:
+    image: rajraiyani/nirvana-admin:latest
+    container_name: nirvana-admin
     pull_policy: always
     ports:
-      - "5173:80"
+      - "3000:80"
+    env_file:
+      - ./.env.prod
+    volumes:
+      - ./dist:/usr/share/nginx/html
+    command: nginx -g 'daemon off;'

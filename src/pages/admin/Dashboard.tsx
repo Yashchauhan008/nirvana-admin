@@ -84,22 +84,7 @@ export default function Dashboard() {
     );
   }
 
-  const stats = data ?? {
-    customers: 0,
-    products: 0,
-    product_categories: 0,
-    inquiries: 0,
-    orders: 0,
-    inquiries_by_status: { pending: 0, in_progress: 0, resolved: 0, closed: 0 },
-    orders_by_status: {
-      pending: 0,
-      processing: 0,
-      out_for_delivery: 0,
-      delivered: 0,
-      complete: 0,
-      cancel: 0,
-    },
-  };
+  const stats = data!;
 
   return (
     <div className="space-y-6">
@@ -166,7 +151,7 @@ export default function Dashboard() {
                 <span
                   className={`rounded-full px-2.5 py-0.5 text-sm font-medium ${color}`}
                 >
-                  {stats.inquiries_by_status[key]}
+                  {stats.inquiries_by_status?.[key] ?? 0}
                 </span>
               </div>
             ))}
@@ -200,7 +185,7 @@ export default function Dashboard() {
                 <span
                   className={`rounded-full px-2.5 py-0.5 text-sm font-medium ${color}`}
                 >
-                  {stats.orders_by_status[key]}
+                  {stats.orders_by_status?.[key] ?? 0}
                 </span>
               </div>
             ))}
