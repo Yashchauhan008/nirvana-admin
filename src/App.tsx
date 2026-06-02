@@ -49,11 +49,11 @@ function AppRoutes() {
             element={<CategoryDetails />}
           />
 
-          {/* Products Routes */}
+          {/* Products Routes — edit before :id so /products/uuid/edit matches correctly */}
           <Route path="products" element={<Products />} />
           <Route path="products/create" element={<AddOrUpdateProduct />} />
-          <Route path="products/:id" element={<ProductDetails />} />
           <Route path="products/:id/edit" element={<AddOrUpdateProduct />} />
+          <Route path="products/:id" element={<ProductDetails />} />
 
           {/* Inquiries Routes */}
           <Route path="inquiries" element={<Inquiries />} />
